@@ -114,7 +114,7 @@ void ResetBuffer()
 
 void UpdateButtons()
 {
-    //button1 pressed
+    //button2 pressed
     if(hw.switches[Hothouse::FOOTSWITCH_2].RisingEdge())
     {
         if(first && rec)
@@ -129,14 +129,14 @@ void UpdateButtons()
         rec  = !rec;
     }
 
-    //button1 held
+    //button2 held
     if(hw.switches[Hothouse::FOOTSWITCH_2].TimeHeldMs() >= 1000 && res)
     {
         ResetBuffer();
         res = false;
     }
 
-    //button2 pressed and not empty buffer
+    //button1 pressed and not empty buffer
     if(hw.switches[Hothouse::FOOTSWITCH_1].RisingEdge() && !(!rec && first))
     {
         play = !play;
@@ -163,7 +163,7 @@ void Controls()
 
 void WriteBuffer(AudioHandle::InterleavingInputBuffer in, size_t i)
 {
-    buf[pos] = buf[pos] * 0.5 + in[i] * 0.5;
+    buf[pos] = buf[pos] + in[i];
     if(first)
     {
         len++;
@@ -193,11 +193,13 @@ void NextSamples(float&                               output,
     {
         pos++;
         pos %= mod;
+    } else {
+        pos = 0;
     }
 
     if(!rec)
     {
-        output = output * drywet + in[i] * (1 - drywet);
+        output = (output * drywet + in[i] * (1 - drywet))*2;
     }
 }
 
