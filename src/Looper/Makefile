@@ -5,7 +5,7 @@ TARGET = looper
 #USE_DAISYSP_LGPL=1
 
 # Sources and Hothouse header files
-CPP_SOURCES = looper.cpp ../hothouse.cpp
+CPP_SOURCES = looper.cpp ../hothouse.cpp addon_board.cpp
 C_INCLUDES = -I..
 
 # Library Locations
